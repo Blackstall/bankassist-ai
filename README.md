@@ -8,6 +8,7 @@
 |---|---|
 | **Category** | Generative AI · Large Language Models · Retrieval-Augmented Generation |
 | **Stack** | Python · FastAPI · FastEmbed (BGE-small) · SQLite · React · TypeScript · Docker |
+| **CI** | [![CI](https://github.com/Blackstall/bankassist-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Blackstall/bankassist-ai/actions/workflows/ci.yml) |
 | **Live demo** | _Not deployed yet — see [Deployment](#16-deployment)_ |
 | **Data** | 100% synthetic documents for a fictional bank ("Anggerik Bank") |
 
@@ -353,9 +354,10 @@ it, and add the README front-matter shown in [docs/DEPLOYMENT.md](docs/DEPLOYMEN
 key (for example a free Groq or Gemini key with `OPENAI_BASE_URL`) as a Space **secret** so visitors
 never need their own key.
 
-Status: the Dockerfile, Compose file and CI workflow are written but **have not been built or run
-yet** — Docker was not available in the development environment. The CI `docker` job builds the
-image and smoke-tests `/api/chat` on every push.
+Status: the Docker image is **built and smoke-tested in GitHub Actions on every push**; the CI
+`docker` job starts the container and checks that `/api/chat` returns a cited answer. The first run
+passed on 2 December 2026. Docker Compose with Ollama has not been run yet, and no public
+deployment exists yet.
 
 ## 17. Limitations
 
