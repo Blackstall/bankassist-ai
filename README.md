@@ -9,7 +9,7 @@
 | **Category** | Generative AI · Large Language Models · Retrieval-Augmented Generation |
 | **Stack** | Python · FastAPI · FastEmbed (BGE-small) · SQLite · React · TypeScript · Docker |
 | **CI** | [![CI](https://github.com/Blackstall/bankassist-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Blackstall/bankassist-ai/actions/workflows/ci.yml) |
-| **Live demo** | _Not deployed yet — see [Deployment](#16-deployment)_ |
+| **Live demo** | https://bankassist-ai-1ohn.onrender.com (Render free tier: first visit after idle takes ~1 minute to wake; extractive mode) |
 | **Data** | 100% synthetic documents for a fictional bank ("Anggerik Bank") |
 
 > An independent AI engineering proof of concept developed for professional portfolio and educational
@@ -41,7 +41,8 @@ mandatory?"* — and BankAssist:
 
 ## 3. Live demo
 
-The application is packaged for Render's free Docker tier ([render.yaml](render.yaml)) and has not been deployed yet. To run
+Live at **https://bankassist-ai-1ohn.onrender.com** on Render's free Docker tier ([render.yaml](render.yaml)). The free service sleeps when
+idle, so the first request can take about a minute. It runs in extractive mode (no LLM key is configured). To run
 the same demo locally see [Installation](#10-installation). The primary demo takes about 90 seconds:
 
 1. Click the sample question **"What documents are required to open a corporate account for a Sdn Bhd?"**
@@ -356,8 +357,9 @@ secret environment variable so visitors never need their own key. See [docs/DEPL
 
 Status: the Docker image is **built and smoke-tested in GitHub Actions on every push**; the CI
 `docker` job starts the container and checks that `/api/chat` returns a cited answer. The first run
-passed on 2 December 2026. Docker Compose with Ollama has not been run yet, and no public
-deployment exists yet.
+passed on 2 December 2026. Docker Compose with Ollama has not been run yet. The public Render
+deployment was verified on 2 December 2026: `/api/health` returned 73 chunks, a sample question
+returned a cited answer, and the mortgage question returned *Insufficient information*.
 
 ## 17. Limitations
 
