@@ -25,7 +25,7 @@ COPY backend/ backend/
 COPY knowledge_base/ knowledge_base/
 COPY --from=frontend /build/dist frontend/dist
 
-# Run as an unprivileged user (UID 1000 also matches Hugging Face Spaces).
+# Run as an unprivileged user (UID 1000).
 RUN useradd -m -u 1000 appuser && mkdir -p /tmp/bankassist-data && chown -R appuser /tmp/bankassist-data /opt/models
 USER appuser
 

@@ -41,7 +41,7 @@ mandatory?"* — and BankAssist:
 
 ## 3. Live demo
 
-The application is packaged for Hugging Face Spaces (Docker) and has not been deployed yet. To run
+The application is packaged for Render's free Docker tier ([render.yaml](render.yaml)) and has not been deployed yet. To run
 the same demo locally see [Installation](#10-installation). The primary demo takes about 90 seconds:
 
 1. Click the sample question **"What documents are required to open a corporate account for a Sdn Bhd?"**
@@ -117,7 +117,7 @@ blocking or authorising anything.
 | Retrieval | NumPy cosine search + custom BM25 | Simple, exact and reproducible at this scale |
 | Data engineering | pypdf, custom chunker, fpdf2 for synthetic PDFs | Transparent ingestion pipeline |
 | DevOps | Docker multi-stage build, Docker Compose, GitHub Actions | One-container deployment, automated tests and evaluation |
-| Cloud | Hugging Face Spaces (Docker), Azure OpenAI (optional) | Free hosting; enterprise LLM option |
+| Cloud | Render (Docker, free tier), Azure OpenAI (optional) | Free hosting; enterprise LLM option |
 | Monitoring | Built-in metrics endpoint and dashboard, append-only audit log | Observability without extra services |
 
 ## 8. Architecture
@@ -349,10 +349,10 @@ docker compose up --build
 docker compose exec ollama ollama pull llama3.2:3b
 ```
 
-**Hugging Face Spaces (free):** create a new Space with the *Docker* SDK, push this repository to
-it, and add the README front-matter shown in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Add an LLM
-key (for example a free Groq or Gemini key with `OPENAI_BASE_URL`) as a Space **secret** so visitors
-never need their own key.
+**Render (free):** [render.yaml](render.yaml) is a Render Blueprint. In Render choose
+*New → Blueprint*, select this repository and apply; Render builds the Dockerfile and checks
+`/api/health`. Optionally add an LLM key (for example a free Groq key with `OPENAI_BASE_URL`) as a
+secret environment variable so visitors never need their own key. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Status: the Docker image is **built and smoke-tested in GitHub Actions on every push**; the CI
 `docker` job starts the container and checks that `/api/chat` returns a cited answer. The first run

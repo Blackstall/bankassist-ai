@@ -162,7 +162,7 @@ flowchart LR
         N[node:20-alpine<br/>npm ci + vite build] --> P
         P[python:3.12-slim<br/>pip install<br/>bake embedding model<br/>non-root user]
     end
-    P --> HF[Hugging Face Spaces<br/>Docker SDK, port 7860]
+    P --> HF[Render free web service<br/>Docker, PORT from env]
     P --> DC[docker compose<br/>+ Ollama container]
     GH[GitHub Actions CI] -->|pytest, vite build,<br/>RAG eval, docker smoke test| P
     HF -. secret .-> K[(LLM API key<br/>Space secret)]

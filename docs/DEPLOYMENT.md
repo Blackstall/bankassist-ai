@@ -1,52 +1,31 @@
 # Deployment guide
 
-## Option 1 — Hugging Face Spaces (free, recommended for the public demo)
+## Option 1 — Render (free tier, used for the public demo)
 
-1. Sign in at https://huggingface.co and create a **New Space**:
-   * Space name: `bankassist-ai`
-   * SDK: **Docker** → Blank
-   * Hardware: CPU basic (free)
-2. Hugging Face reads Space settings from YAML front-matter at the top of the Space's `README.md`.
-   In the Space repository (not the GitHub one), put this block at the very top of `README.md`:
+[`render.yaml`](../render.yaml) is a Render Blueprint that builds this repository's Dockerfile as a
+free web service.
 
-   ```yaml
-   ---
-   title: BankAssist AI
-   emoji: 🏦
-   colorFrom: blue
-   colorTo: gray
-   sdk: docker
-   app_port: 7860
-   pinned: false
-   license: mit
-   short_description: RAG banking knowledge assistant with cited answers
-   ---
-   ```
-
-3. Push the code:
-
-   ```bash
-   git remote add space https://huggingface.co/spaces/<hf-username>/bankassist-ai
-   git push space main
-   ```
-
-4. In the Space → **Settings → Variables and secrets**, add **secrets** (never commit keys):
+1. Sign in at https://render.com with GitHub and allow Render to read this repository.
+2. Choose **New → Blueprint**, select `bankassist-ai`, and click **Apply**.
+3. Optional: in the service's **Environment** tab, set the secret variables that `render.yaml`
+   declares with `sync: false` (never commit keys):
 
    | Name | Example value |
    |---|---|
-   | `LLM_PROVIDER` | `openai` |
    | `OPENAI_BASE_URL` | `https://api.groq.com/openai/v1` |
    | `OPENAI_API_KEY` | your key |
    | `OPENAI_MODEL` | `llama-3.1-8b-instant` |
 
-   Without these the Space still works, in clearly labelled extractive mode.
+   Without them the service still works, in clearly labelled extractive mode.
+4. Wait for the build, then open `https://<service>.onrender.com/api/health`.
 
-5. Wait for the build, then open `https://<hf-username>-bankassist-ai.hf.space` and check
-   `/api/health`.
-
-Notes: free Spaces sleep after inactivity and their disk is ephemeral. The seed knowledge base is
+Notes: free Render services have 512 MB RAM, sleep after about 15 minutes without traffic (the next
+request takes roughly a minute to wake them) and have an ephemeral disk. The seed knowledge base is
 re-indexed on every start, and uploads/conversations are lost on restart, which is acceptable for
 a demo.
+
+Hugging Face Spaces was the original plan, but Docker Spaces on CPU hardware now require a paid PRO
+subscription, so it is no longer used here.
 
 ## Option 2 — Any Docker host
 

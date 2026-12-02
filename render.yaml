@@ -1,0 +1,19 @@
+# Render Blueprint: free Docker web service built from this repository's Dockerfile.
+# Render injects PORT, which the container's start command already honours.
+services:
+  - type: web
+    name: bankassist-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: auto # extractive mode unless an LLM key is added below as a secret
+      - key: OPENAI_API_KEY
+        sync: false # optional: set in the Render dashboard, never in this file
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
