@@ -1,0 +1,47 @@
+{"id": "q01", "split": "tune", "question": "What documents are required to open a corporate account for a Sdn Bhd?", "answerable": true, "expected_doc": "corporate-account-opening-guideline.md", "expected_facts": ["board resolution", "AB-F-101"]}
+{"id": "q02", "split": "test", "question": "Within how many days must the SSM company profile be dated?", "answerable": true, "expected_doc": "corporate-account-opening-guideline.md", "expected_facts": ["30 days"]}
+{"id": "q03", "split": "tune", "question": "What ownership percentage makes someone a beneficial owner?", "answerable": true, "expected_doc": "corporate-account-opening-guideline.md", "expected_facts": ["25%"]}
+{"id": "q04", "split": "test", "question": "When is a new corporate customer automatically rated high risk?", "answerable": true, "expected_doc": "corporate-account-opening-guideline.md", "expected_facts": ["politically exposed"]}
+{"id": "q05", "split": "test", "question": "What is the turnaround time for a high-risk account opening application?", "answerable": true, "expected_doc": "corporate-account-opening-guideline.md", "expected_facts": ["10 business days"]}
+{"id": "q06", "split": "tune", "question": "What is the initial response time for an S2 fraud case?", "answerable": true, "expected_doc": "fraud-escalation-procedure.md", "expected_facts": ["1 hour"]}
+{"id": "q07", "split": "test", "question": "Can a fraud analyst place a hold on outgoing payments without approval?", "answerable": true, "expected_doc": "fraud-escalation-procedure.md", "expected_facts": ["supervisor"]}
+{"id": "q08", "split": "tune", "question": "When must a critical fraud case be escalated to the Head of Fraud Operations?", "answerable": true, "expected_doc": "fraud-escalation-procedure.md", "expected_facts": ["500,000"]}
+{"id": "q09", "split": "test", "question": "Which form is used to refer a case to the AML Compliance Unit?", "answerable": true, "expected_doc": "fraud-escalation-procedure.md", "expected_facts": ["AB-F-221"]}
+{"id": "q10", "split": "test", "question": "What conditions must be met before a fraud case can be closed?", "answerable": true, "expected_doc": "fraud-escalation-procedure.md", "expected_facts": ["root cause"]}
+{"id": "q11", "split": "tune", "question": "When is a call-back verification mandatory?", "answerable": true, "expected_doc": "customer-verification-guideline.md", "expected_facts": ["50,000"]}
+{"id": "q12", "split": "test", "question": "Which phone number should staff use for a call-back?", "answerable": true, "expected_doc": "customer-verification-guideline.md", "expected_facts": ["mandate records"]}
+{"id": "q13", "split": "test", "question": "Can the same officer act as both maker and checker for a manual payment?", "answerable": true, "expected_doc": "customer-verification-guideline.md", "expected_facts": ["never"]}
+{"id": "q14", "split": "tune", "question": "What red flags should be escalated to Fraud Operations?", "answerable": true, "expected_doc": "customer-verification-guideline.md", "expected_facts": ["urgency"]}
+{"id": "q15", "split": "test", "question": "How many verification questions must be confirmed during a call-back?", "answerable": true, "expected_doc": "customer-verification-guideline.md", "expected_facts": ["three"]}
+{"id": "q16", "split": "tune", "question": "What is the cut-off time for RENTAS payments?", "answerable": true, "expected_doc": "payment-operations-procedure.md", "expected_facts": ["3:00 pm"]}
+{"id": "q17", "split": "test", "question": "What is the default daily instant transfer limit for a corporate user?", "answerable": true, "expected_doc": "payment-operations-procedure.md", "expected_facts": ["100,000"]}
+{"id": "q18", "split": "test", "question": "How many records can a bulk payment file contain?", "answerable": true, "expected_doc": "payment-operations-procedure.md", "expected_facts": ["5,000"]}
+{"id": "q19", "split": "tune", "question": "How long does a telegraphic transfer investigation take?", "answerable": true, "expected_doc": "payment-operations-procedure.md", "expected_facts": ["10 business days"]}
+{"id": "q20", "split": "test", "question": "Are IBG payments processed on public holidays?", "answerable": true, "expected_doc": "payment-operations-procedure.md", "expected_facts": ["next business day"]}
+{"id": "q21", "split": "tune", "question": "What is the minimum amount for a bank guarantee?", "answerable": true, "expected_doc": "trade-finance-faq.md", "expected_facts": ["5,000"]}
+{"id": "q22", "split": "test", "question": "Which rules govern letters of credit issued by the bank?", "answerable": true, "expected_doc": "trade-finance-faq.md", "expected_facts": ["UCP 600"]}
+{"id": "q23", "split": "test", "question": "What is the maximum tenor for import financing?", "answerable": true, "expected_doc": "trade-finance-faq.md", "expected_facts": ["180 days"]}
+{"id": "q24", "split": "tune", "question": "How can a bank guarantee be cancelled before it expires?", "answerable": true, "expected_doc": "trade-finance-faq.md", "expected_facts": ["original guarantee"]}
+{"id": "q25", "split": "test", "question": "How many failed login attempts lock a BizConnect user?", "answerable": true, "expected_doc": "cash-management-faq.md", "expected_facts": ["3"]}
+{"id": "q26", "split": "tune", "question": "What happens if both company administrators are locked out?", "answerable": true, "expected_doc": "cash-management-faq.md", "expected_facts": ["AB-F-140"]}
+{"id": "q27", "split": "test", "question": "How far back is transaction history available online?", "answerable": true, "expected_doc": "cash-management-faq.md", "expected_facts": ["24 months"]}
+{"id": "q28", "split": "test", "question": "What is enhanced due diligence?", "answerable": true, "expected_doc": "aml-cft-general-principles.md", "expected_facts": ["source of wealth"]}
+{"id": "q29", "split": "tune", "question": "What is tipping-off?", "answerable": true, "expected_doc": "aml-cft-general-principles.md", "expected_facts": ["prohibited"]}
+{"id": "q30", "split": "tune", "question": "What should staff do when a customer reports a business email compromise payment?", "answerable": true, "expected_doc": "business-email-compromise-advisory.pdf", "expected_facts": ["30 minutes"]}
+{"id": "q31", "split": "test", "question": "What is CEO fraud?", "answerable": true, "expected_doc": "business-email-compromise-advisory.pdf", "expected_facts": ["director"]}
+{"id": "q32", "split": "test", "question": "When is the chance of recovering BEC funds highest?", "answerable": true, "expected_doc": "business-email-compromise-advisory.pdf", "expected_facts": ["24 hours"]}
+{"id": "q33", "split": "tune", "question": "How long is the cooling-off period for a new beneficiary?", "answerable": true, "expected_doc": "corporate-internet-banking-security-policy.pdf", "expected_facts": ["12 hours"]}
+{"id": "q34", "split": "test", "question": "What is the minimum password length for BizConnect?", "answerable": true, "expected_doc": "corporate-internet-banking-security-policy.pdf", "expected_facts": ["12 characters"]}
+{"id": "q35", "split": "test", "question": "Above what amount must a payment be signed with AB SecureSign?", "answerable": true, "expected_doc": "corporate-internet-banking-security-policy.pdf", "expected_facts": ["10,000"]}
+{"id": "u01", "split": "tune", "question": "What is the bank's mortgage interest rate for home loans?", "answerable": false}
+{"id": "u02", "split": "tune", "question": "What is the credit card annual fee?", "answerable": false}
+{"id": "u03", "split": "tune", "question": "Who won the football world cup?", "answerable": false}
+{"id": "u04", "split": "tune", "question": "How do I bake sourdough bread?", "answerable": false}
+{"id": "u05", "split": "test", "question": "What is the fixed deposit interest rate for 12 months?", "answerable": false}
+{"id": "u06", "split": "test", "question": "How do I apply for a personal loan?", "answerable": false}
+{"id": "u07", "split": "test", "question": "What is the overdraft facility limit for SMEs?", "answerable": false}
+{"id": "u08", "split": "test", "question": "Which stocks should our treasury buy this quarter?", "answerable": false}
+{"id": "u09", "split": "test", "question": "What is the exchange rate between MYR and USD today?", "answerable": false}
+{"id": "u10", "split": "test", "question": "How many branches does the bank have in Sabah?", "answerable": false}
+{"id": "u11", "split": "tune", "question": "What are the requirements for opening a joint savings account for individuals?", "answerable": false}
+{"id": "u12", "split": "test", "question": "What is the penalty for early settlement of a hire purchase car loan?", "answerable": false}
