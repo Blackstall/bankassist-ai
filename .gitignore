@@ -1,0 +1,24 @@
+# secrets
+.env
+*.pem
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime data (SQLite database, uploaded documents)
+data/
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.claude/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

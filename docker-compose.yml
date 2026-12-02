@@ -1,0 +1,32 @@
+# Local stack: BankAssist API/UI + an Ollama server for fully local LLM answers.
+#   docker compose up --build
+#   docker compose exec ollama ollama pull llama3.2:3b   (first run only)
+# Then open http://localhost:7860
+services:
+  bankassist:
+    build: .
+    ports:
+      - "7860:7860"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      BANKASSIST_DATA_DIR: /data
+    volumes:
+      - bankassist-data:/data
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:0.5.4
+    volumes:
+      - ollama-models:/root/.ollama
+    # Uncomment on a machine with an NVIDIA GPU and the container toolkit:
+    # deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+
+volumes:
+  bankassist-data:
+  ollama-models:
