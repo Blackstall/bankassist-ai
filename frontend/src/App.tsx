@@ -17,7 +17,7 @@ function Logo() {
       <rect width="32" height="32" rx="7" fill="currentColor" />
       <path d="M8 23V12.5L16 8l8 4.5V23" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
       <path d="M11.5 23v-6.5M16 23v-6.5M20.5 23v-6.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="16" cy="12.6" r="1.6" fill="#7FB2FF" />
+      <circle cx="16" cy="12.6" r="1.6" fill="#AFC3DE" />
     </svg>
   );
 }
