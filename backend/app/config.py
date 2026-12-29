@@ -35,6 +35,10 @@ def _env(name: str, default: str = "") -> str:
 class Settings:
     data_dir: Path = field(default_factory=lambda: Path(_env("BANKASSIST_DATA_DIR", str(REPO_ROOT / "data"))))
     kb_dir: Path = field(default_factory=lambda: Path(_env("BANKASSIST_KB_DIR", str(REPO_ROOT / "knowledge_base" / "source"))))
+    # Index built into the Docker image; copied into data_dir on a fresh start.
+    prebuilt_dir: Path | None = field(
+        default_factory=lambda: Path(p) if (p := _env("BANKASSIST_PREBUILT_DIR")) else None
+    )
     frontend_dir: Path = field(default_factory=lambda: REPO_ROOT / "frontend" / "dist")
 
     # Retrieval

@@ -77,7 +77,10 @@ def create_app(service: BankAssistService | None = None, settings: Settings | No
         if app.state.service is None:
             from .embeddings import FastEmbedEmbedder
             from .llm import build_provider
+            from .prebuilt import restore
 
+            if restore(cfg):
+                log.info("Loaded the prebuilt knowledge-base index")
             embedder = FastEmbedEmbedder(cfg.embedding_model, cache_dir=cfg.embedding_cache_dir or None)
             app.state.service = BankAssistService(cfg, embedder, build_provider(cfg))
         svc: BankAssistService = app.state.service
