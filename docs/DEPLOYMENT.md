@@ -21,7 +21,7 @@ free web service.
 
 Notes: free Render services have 512 MB RAM, sleep after about 15 minutes without traffic (the next
 request takes roughly a minute to wake them) and have an ephemeral disk. The seed knowledge base is
-re-indexed on every start, and uploads/conversations are lost on restart, which is acceptable for
+indexed when the image is built and restored on every start, and uploads/conversations are lost on restart, which is acceptable for
 a demo.
 
 Hugging Face Spaces was the original plan, but Docker Spaces on CPU hardware now require a paid PRO

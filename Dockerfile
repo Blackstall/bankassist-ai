@@ -12,6 +12,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     EMBEDDING_CACHE_DIR=/opt/models \
     BANKASSIST_DATA_DIR=/tmp/bankassist-data \
+    BANKASSIST_PREBUILT_DIR=/opt/index \
     PORT=7860
 
 WORKDIR /app
@@ -23,6 +24,10 @@ RUN python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-smal
 
 COPY backend/ backend/
 COPY knowledge_base/ knowledge_base/
+
+# Index the seed documents at build time: on a small shared CPU this takes minutes per cold start.
+RUN cd backend && python -m app.prebuilt
+
 COPY --from=frontend /build/dist frontend/dist
 
 # Run as an unprivileged user (UID 1000).

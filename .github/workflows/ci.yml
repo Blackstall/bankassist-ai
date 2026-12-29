@@ -52,10 +52,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t bankassist-ai .
-      - name: Smoke test container within the 512 MB free-tier limit
+      - name: Smoke test container within free-tier limits (512 MB, 0.1 CPU)
         run: |
-          docker run -d --name ba --memory=512m --memory-swap=512m -p 7860:7860 bankassist-ai
+          docker run -d --name ba --memory=512m --memory-swap=512m --cpus=0.1 -p 7860:7860 bankassist-ai
           trap 'docker inspect -f "oom_killed={{.State.OOMKilled}} exit={{.State.ExitCode}}" ba; docker exec ba cat /sys/fs/cgroup/memory.peak || true; docker logs ba | tail -20' EXIT
-          for i in $(seq 1 30); do curl -fs localhost:7860/api/health && break; sleep 2; done
+          for i in $(seq 1 60); do curl -fs localhost:7860/api/health && break; sleep 2; done
+          echo "ready after ${SECONDS}s"
+          docker logs ba 2>&1 | grep -q "Loaded the prebuilt"
           curl -fs -X POST localhost:7860/api/chat -H 'Content-Type: application/json' \
             -d '{"question":"What is the minimum amount for a bank guarantee?"}' | grep -q '"status":"answered"'

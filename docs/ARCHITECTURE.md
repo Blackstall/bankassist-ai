@@ -169,8 +169,8 @@ flowchart LR
 ```
 
 The image contains the embedding model, so a cold start does not download anything. The
-SQLite database lives in `BANKASSIST_DATA_DIR`; on free hosting it is ephemeral and the seed
-knowledge base is re-indexed at start-up (about one second for the 9 seed documents).
+SQLite database lives in `BANKASSIST_DATA_DIR`; on free hosting it is ephemeral. The
+Docker image therefore includes a prebuilt index, and each fresh container starts from a copy of it.
 
 ## 7. Key design decisions
 
